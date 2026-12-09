@@ -31,7 +31,7 @@ const RX = {
   loaded: /\b(esc[aá]ndalo|vergonzos[oa]|brutal|indignante|terrible|cat[aá]strofe|mentira|traici[oó]n|malvad[oa]|asqueros[oa]|outrageous|shameful|disaster|lies?|betrayal|evil|disgusting)\b/i,
   authority: /\b(los expertos|los cient[ií]ficos|(?:los )?estudios (?:demuestran|muestran)|est[aá] demostrado|todo el mundo sabe|se sabe que|experts say|scientists say|studies show|it is proven|everyone knows)\b/i,
   dilemma: /\b(solo hay dos|o est[aá]s con|either\b.+\bor\b|only two options|o bien\b.+\bo bien)\b/i,
-  attribution: /\b(seg[uú]n|afirma|afirm[oó]|demuestra|muestra|establece|public[oó]|publicaron|advirti[oó]|propusieron|escribi[oó]|recoge|according to|shows?|found|published|states?|wrote|warned)\b/i,
+  attribution: /\b(seg[uú]n|dicen?|dijo|aseguran?|afirman?|afirm[oó]|demuestra|muestra|establece|public[oó]|publicaron|advirti[oó]|propusieron|escribi[oó]|recoge|according to|says?|said|claims?|shows?|found|published|states?|wrote|warned)\b/i,
   copula: /\b(es|son|fue|fueron|ha sido|han sido|existe|existen|est[aá]n?|is|are|was|were|has been|have been|exists?)\b/i,
   digit: /\d/,
   reference: /\(\d{4}\)|\b(?:en|in) \d{4}\b|\[\d+\]/,
@@ -61,7 +61,7 @@ export function analyzeSentence(s: string, anchorTexts: string[] = []): Sentence
   if (RX.dilemma.test(s)) flags.push("dilemma");
   const hasDigit = RX.digit.test(s);
   const attribution = RX.attribution.test(s);
-  const isClaim = !isQuestion && !opinion && (hasDigit || attribution || RX.copula.test(s));
+  const isClaim = !isQuestion && !opinion && (hasDigit || attribution || flags.includes("authority") || RX.copula.test(s));
   if (isClaim) {
     flags.push("claim");
     const cited = RX.reference.test(s) || anchorTexts.some((a) => a.length > 2 && s.includes(a));

@@ -15,9 +15,9 @@ export function sanitizeRichHtml(dirty: string): string {
       "tr", "th", "td", "sup", "sub", "iframe", "div",
     ],
     allowedAttributes: {
-      a: ["href", "title"],
-      img: ["src", "alt", "title", "width", "height"],
-      iframe: ["src", "title", "allowfullscreen"],
+      a: ["href", "title", "rel", "target"],
+      img: ["src", "alt", "title", "width", "height", "loading"],
+      iframe: ["src", "title", "allowfullscreen", "loading", "referrerpolicy"],
       th: ["colspan", "rowspan"],
       td: ["colspan", "rowspan"],
       div: ["data-youtube-video"],

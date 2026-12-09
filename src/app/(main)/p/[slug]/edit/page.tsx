@@ -96,6 +96,10 @@ export default async function EditPage({ params, searchParams }: { params: Promi
           <p className="mt-1 text-sm text-fg-2">{locale === "es" ? "Elimina la publicación, sus comentarios, fuentes y versiones. No se puede deshacer." : "Deletes the post, its comments, sources and versions. This cannot be undone."}</p>
           <form action={deletePostAction} className="mt-3">
             <input type="hidden" name="postId" value={post.id} />
+            <label className="mb-3 flex items-center gap-2 text-sm">
+              <input type="checkbox" required className="h-4 w-4 accent-[var(--accent)]" />
+              {locale === "es" ? "Entiendo que no se puede deshacer" : "I understand this cannot be undone"}
+            </label>
             <SubmitButton className="btn btn-sm !border-accent !text-accent">{t.common.delete}</SubmitButton>
           </form>
         </section>
