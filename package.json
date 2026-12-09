@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node scripts/e2e.mjs",
-    "db:reset": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true});console.log('Demo DB borrada; se regenerará con datos de demostración al arrancar.')\""
+    "db:reset": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true});console.log('Demo DB borrada; se regenerará con datos de demostración al arrancar.')\"",
+    "test:db": "bash scripts/test-db.sh"
   },
   "dependencies": {
     "@tiptap/extension-image": "^3.35.2",
