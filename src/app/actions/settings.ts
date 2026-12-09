@@ -262,3 +262,15 @@ export async function appealAction(_: ActionState, fd: FormData): Promise<Action
     return { ok: true, message: "Apelación enviada. La revisará una persona distinta de quien tomó la decisión." };
   });
 }
+
+/** Búsquedas recientes: solo si el usuario lo permite (Configuración › Privacidad). */
+export async function recordSearchAction(q: string) {
+  const user = await getCurrentUser();
+  const term = cleanText(q, 100);
+  if (!user || term.length < 2) return;
+  const s = db().settings.find((x) => x.userId === user.id);
+  if (!s || !s.keepSearchHistory) return;
+  await mutate(() => {
+    s.recentSearches = [term, ...s.recentSearches.filter((x) => x !== term)].slice(0, 8);
+  });
+}
