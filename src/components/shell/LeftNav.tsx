@@ -66,7 +66,7 @@ export function LeftNav({ user, theme }: { user: NavUser | null; theme: "dark" |
                   <Icon size={17} strokeWidth={active ? 2.25 : 1.75} aria-hidden="true" />
                   <span className="flex-1">{i.label}</span>
                   {!!i.count && (
-                    <span className="min-w-5 bg-accent px-1 text-center font-mono text-[0.625rem] text-white" aria-label={`${i.count}`}>
+                    <span className="min-w-5 bg-accent-strong px-1 text-center font-mono text-[0.625rem] text-white" aria-label={`${i.count}`}>
                       {i.count > 99 ? "99+" : i.count}
                     </span>
                   )}

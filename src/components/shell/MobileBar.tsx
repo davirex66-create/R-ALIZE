@@ -51,14 +51,14 @@ export function MobileBar({ loggedIn, unread }: { loggedIn: boolean; unread: num
           {t.nav.explore}
         </Link>
         <Link href={loggedIn ? "/publish" : "/login?next=/publish"} className={`${item} text-accent`} aria-label={t.nav.publish}>
-          <span className="flex h-8 w-8 items-center justify-center bg-accent text-white">
+          <span className="flex h-8 w-8 items-center justify-center bg-accent-strong text-white">
             <Plus size={20} aria-hidden="true" />
           </span>
         </Link>
         <Link href={loggedIn ? "/notifications" : "/login"} className={`${item} relative ${path.startsWith("/notifications") ? "text-fg" : "text-fg-2"}`}>
           <Bell size={19} aria-hidden="true" />
           {unread > 0 && <span className="absolute right-[30%] top-1.5 h-2 w-2 bg-accent" aria-label={`${unread}`} />}
-          {t.nav.notifications.slice(0, 8)}
+          {t.nav.alerts}
         </Link>
         <button type="button" onClick={() => setPanel(panel === "context" ? null : "context")} className={`${item} text-fg-2`} aria-expanded={panel === "context"} aria-controls="context-panel">
           <PanelRight size={19} aria-hidden="true" />

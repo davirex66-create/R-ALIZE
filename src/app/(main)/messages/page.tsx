@@ -53,7 +53,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                   </span>
                   <span className="text-right">
                     <span className="meta block">{relTime(c.updatedAt, locale)}</span>
-                    {unread > 0 && <span className="mt-1 inline-block bg-accent px-1.5 font-mono text-[0.625rem] text-white">{unread}</span>}
+                    {unread > 0 && <span className="mt-1 inline-block bg-accent-strong px-1.5 font-mono text-[0.625rem] text-white">{unread}</span>}
                   </span>
                 </Link>
               </li>

@@ -38,6 +38,7 @@ const en: Dict = {
     dark: "Dark",
     light: "Light",
     more: "More",
+    alerts: "Alerts",
     primary: "Main navigation",
   },
   common: {

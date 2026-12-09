@@ -36,6 +36,7 @@ const es = {
     dark: "Oscuro",
     light: "Claro",
     more: "Más",
+    alerts: "Avisos",
     primary: "Navegación principal",
   },
   common: {

@@ -66,8 +66,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         {tabs.map((k) => (
           <Link key={k} href={`/admin?tab=${k}`} aria-current={tab === k ? "page" : undefined} className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-semibold ${tab === k ? "border-accent" : "border-transparent text-fg-2"}`}>
             {label[k]}
-            {k === "reports" && openReports.length > 0 && <span className="ml-1.5 bg-accent px-1 font-mono text-[0.625rem] text-white">{openReports.length}</span>}
-            {k === "appeals" && openAppeals.length > 0 && <span className="ml-1.5 bg-accent px-1 font-mono text-[0.625rem] text-white">{openAppeals.length}</span>}
+            {k === "reports" && openReports.length > 0 && <span className="ml-1.5 bg-accent-strong px-1 font-mono text-[0.625rem] text-white">{openReports.length}</span>}
+            {k === "appeals" && openAppeals.length > 0 && <span className="ml-1.5 bg-accent-strong px-1 font-mono text-[0.625rem] text-white">{openAppeals.length}</span>}
           </Link>
         ))}
       </nav>

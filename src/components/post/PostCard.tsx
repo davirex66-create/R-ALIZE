@@ -49,7 +49,7 @@ export function BigPicture({ p, t, locale }: { p: Card; t: Dict; locale: "es" | 
   return (
     <article className="border-b border-line pb-8" aria-labelledby={`bp-${p.id}`}>
       <p className="mb-4 flex items-center gap-3">
-        <span className="bg-accent px-2 py-0.5 font-display text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white">{t.home.bigPicture}</span>
+        <span className="bg-accent-strong px-2 py-0.5 font-display text-[0.75rem] font-bold uppercase tracking-[0.12em] text-white">{t.home.bigPicture}</span>
         <span className="h-px flex-1 bg-line" aria-hidden="true" />
       </p>
       <Link href={`/p/${p.slug}`} className="block" tabIndex={-1} aria-hidden="true">

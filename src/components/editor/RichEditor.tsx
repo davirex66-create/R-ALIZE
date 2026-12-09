@@ -34,7 +34,7 @@ export function RichEditor({ initialHtml, onChange, onFootnote, placeholder }: {
     onUpdate: ({ editor }) => onChange(editor.getHTML(), editor.getText()),
   });
   return (
-    <div className="border border-line bg-bg">
+    <div className="editor-frame border border-line bg-bg">
       {editor && <Toolbar editor={editor} onFootnote={onFootnote} />}
       <div className="px-4 py-4 sm:px-6">
         <EditorContent editor={editor} />

@@ -34,7 +34,7 @@ export function CriticalBody({ html, analysis, sources, claims, dropcap }: Props
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-3 border-y border-line py-2">
-        <button type="button" onClick={() => setOn(!on)} aria-pressed={on} className={`btn btn-sm ${on ? "!border-accent !bg-accent !text-white" : ""}`}>
+        <button type="button" onClick={() => setOn(!on)} aria-pressed={on} className={`btn btn-sm ${on ? "!border-accent !bg-accent-strong !text-white" : ""}`}>
           <ScanSearch size={14} /> {on ? t.critical.off : t.critical.on}
         </button>
         <span className="font-mono text-[0.625rem] uppercase tracking-[0.18em] text-fg-3">Critical Mode</span>

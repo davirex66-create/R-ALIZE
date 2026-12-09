@@ -22,6 +22,8 @@
   --fg-3: #7d7d7d;
   --fg-deco: #666666;
   --accent: #e53935;
+  /* Fondo relleno con texto blanco: #E53935 da 4.23:1; #D32F2F alcanza 4.98:1 (WCAG AA). */
+  --accent-strong: #d32f2f;
   --accent-fg: #ffffff;
   --ok: #8bc34a;
   --warn: #e0a526;
@@ -40,6 +42,7 @@
   --fg-3: #636363;
   --fg-deco: #8f8a80;
   --accent: #c62828;
+  --accent-strong: #c62828;
   --accent-fg: #ffffff;
   --ok: #3d7a12;
   --warn: #8a5a00;
@@ -58,6 +61,7 @@
   --color-fg-3: var(--fg-3);
   --color-deco: var(--fg-deco);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
 
@@ -85,7 +89,7 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--accent-fg);
 }
 
@@ -112,7 +116,7 @@ body {
     left: -9999px;
     top: 0;
     z-index: 100;
-    background: var(--accent);
+    background: var(--accent-strong);
     color: var(--accent-fg);
     padding: 0.5rem 1rem;
     font-family: var(--font-mono);
@@ -174,8 +178,8 @@ body {
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
     color: var(--accent-fg);
     font-family: var(--font-display);
     letter-spacing: 0.04em;
@@ -396,6 +400,14 @@ body {
   .tiptap {
     min-height: 22rem;
     outline: none;
+  }
+  /* El foco se indica en el marco del editor (focus-within), no en el área de texto. */
+  .tiptap:focus-visible {
+    outline: none;
+  }
+  .editor-frame:focus-within {
+    border-color: var(--fg-2);
+    box-shadow: 0 0 0 1px var(--fg-2);
   }
   .tiptap p.is-editor-empty:first-child::before {
     content: attr(data-placeholder);
